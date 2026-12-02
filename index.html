@@ -190,9 +190,14 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
 .desc{margin-top:8px;font-size:15.5px;line-height:1.5}
 .itx .lnk{display:flex;width:max-content;max-width:100%}
 .itx .desc+.lnk{margin-top:4px}
-.acts{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;margin-top:10px}
-.note{margin-top:4px;max-width:34em;font-size:14.5px;line-height:1.5}
+.acts{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
+.btn.sm{max-width:340px;min-height:50px;padding:0 16px 0 18px;background:transparent;color:var(--prd);box-shadow:inset 0 0 0 2px var(--pr);font-size:16px}
+.btn.sm:hover{background:var(--pr);color:var(--wh)}
+.note{max-width:34em;font-size:14.5px;line-height:1.5}
 .note a{color:var(--prd);font-weight:700}
+.tcov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:84px;aspect-ratio:3/4;background:var(--pr);color:var(--cr);box-shadow:0 10px 22px rgba(94,66,80,.22)}
+.tcov svg{width:64%;height:auto;aspect-ratio:1;--amp-sw:9}
+.tcov span{font-size:11px;line-height:1.1;font-weight:800;white-space:nowrap}
 .ps{padding:40px 0 44px;background:var(--cr)}
 .psh{margin-bottom:22px;font-size:clamp(24px,6.4vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .psh span{color:var(--pr)}
@@ -251,7 +256,8 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .alts{max-width:calc(100% - 220px)}
   .voices{grid-template-columns:1fr 1fr;gap:40px}
   .item{grid-template-columns:110px minmax(0,1fr)}
-  .item img{width:110px}
+  .item img,.tcov{width:110px}
+  .tcov span{font-size:13px}
   .acts{grid-column:2}
 }
 
@@ -281,8 +287,6 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .hph .fp{width:760px;height:760px;right:-200px;top:-140px}
   .hph img{top:auto;bottom:0;right:50%;width:min(150%,700px);transform:translateX(50%)}
   .who{grid-area:auto;grid-column:1;align-self:auto;width:auto;padding:76px 0 0;font-size:15px;color:var(--tx)}
-  .who b{display:inline;margin:0}
-  .who b::after{content:", "}
   h1{margin-top:22px;font-size:clamp(62px,6vw,92px)}
   .sub{margin-top:24px;font-size:21px}
   .hact{display:flex;align-items:center;gap:22px;margin-top:34px}
@@ -309,7 +313,11 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .creds li{font-size:17px}
   .vpull{font-size:clamp(30px,2.6vw,38px)}
   .ps{padding:72px 0 80px}
-  .ps .shelf{grid-template-columns:1fr 1fr;gap:64px}
+  .ps .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .ps .btn.sm{font-size:15px;padding:0 14px 0 16px}
+  .ps .item{grid-template-columns:minmax(0,1fr);row-gap:22px;align-content:start}
+  .ps .item>img,.ps .tcov{justify-self:start;width:auto;height:190px}
+  .ps .acts{grid-column:1;margin-top:0}
   .psh{margin-bottom:40px}
   .ticket{margin-bottom:26px}
   .tnum{font-size:96px}
@@ -353,7 +361,13 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
 
 @media (min-width:1200px){
   .item{grid-template-columns:140px minmax(0,1fr);column-gap:28px}
+  .ps .shelf{gap:56px}
+  .ps .btn.sm{font-size:16px;padding:0 16px 0 18px}
   .item img{width:140px}
+}
+
+@media (max-width:359px){
+  .pnow{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -417,7 +431,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
       <p class="sub">Lucrez cu mamele între 40 și 50 de ani care îi țin pe toți liniștiți, acasă și la job, mai puțin pe ele.</p>
       <div class="hact">
         <a class="btn" id="hcta" data-book href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20program%C4%83m%20discu%C8%9Bia%20gratuit%C4%83%20de%2030%20de%20minute." target="_blank" rel="noopener">Programează discuția gratuită<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
-        <p class="micro"><span data-wa>30 de minute, online, gratuit. Stabilim ora pe WhatsApp.</span><span data-cal hidden>30 de minute, online, gratuit. Îți alegi tu ziua și ora.</span></p>
+        <p class="micro"><span data-wa>30 de minute, online, gratuit. Stabilim ora pe WhatsApp.</span><span data-cal hidden>30 de minute, online, gratuit. Îți alegi tu ziua și ora. Preferi WhatsApp? <a href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20program%C4%83m%20discu%C8%9Bia%20gratuit%C4%83%20de%2030%20de%20minute." target="_blank" rel="noopener">Scrie-mi aici.</a></span></p>
       </div>
       <a class="door" href="https://stadiirel-czkzytuq.manus.space/" target="_blank" rel="noopener"><span>Nu ești gata de discuție?</span> <b>Fă testul gratuit.</b><svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
     </div>
@@ -435,6 +449,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
           <li class="xl">„Iar <span class="nw">ne-am certat</span> pe același lucru.”</li>
           <li>„Mă simt vinovată și când stau o oră la o cafea cu o prietenă.”</li>
           <li class="xl">„Fac orice, numai să fie liniște.”</li>
+          <li>„Tac până nu mai pot. Apoi explodez.”</li>
         </ul>
         <div class="qa">
           <p class="ask">De ce se întâmplă?</p>
@@ -458,6 +473,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
           <h3>Vreau să vorbesc cu cineva.</h3>
           <p><span data-wa>30 de minute, online, gratuit și fără nicio obligație. Stabilim ora pe WhatsApp.</span><span data-cal hidden>30 de minute, online, gratuit și fără nicio obligație. Îți alegi tu ziua și ora.</span></p>
           <a class="btn lt" data-book href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20program%C4%83m%20discu%C8%9Bia%20gratuit%C4%83%20de%2030%20de%20minute." target="_blank" rel="noopener">Programează discuția gratuită<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
+          <p class="fine" data-cal hidden>Preferi WhatsApp? <a href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20program%C4%83m%20discu%C8%9Bia%20gratuit%C4%83%20de%2030%20de%20minute." target="_blank" rel="noopener">Scrie-mi aici.</a></p>
         </div>
         <div class="dr">
           <h3>Vreau întâi să înțeleg ce se întâmplă.</h3>
@@ -484,7 +500,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
           <ol class="steps">
             <li><span class="n" aria-hidden="true">1</span><h3>Vezi de unde vii.</h3><p>O ceartă reală și rolul tău în ea. Apoi ce ai adus de acasă. Faci pace cu părinții, măcar în sufletul tău.</p></li>
             <li><span class="n" aria-hidden="true">2</span><h3>Îți găsești vocea.</h3><p>Un „nu” spus calm, fără scuze lungi. Când începe cearta, un cuvânt de pauză și uneltele de negociere din cei peste 15 ani de vânzări.</p></li>
-            <li><span class="n" aria-hidden="true">3</span><h3>Casa primește reguli simple.</h3><p>Roluri clare, o discuție scurtă duminica, împăcarea după ceartă. Liniștea nu mai depinde doar de tine.</p></li>
+            <li><span class="n" aria-hidden="true">3</span><h3>Casa primește reguli simple.</h3><p>Un sistem pentru acasă, ca la muncă: roluri clare, o discuție scurtă duminica, împăcarea după ceartă. Liniștea nu mai depinde doar de tine.</p></li>
           </ol>
         </div>
       </div>
@@ -561,12 +577,12 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
           <ul class="not">
             <li><b>Nu e terapie.</b> Nu pun diagnostice și nu înlocuiesc psihoterapia sau consilierea.</li>
             <li><b>Nu e pentru situații de criză sau violență.</b> Acolo, primul pas e siguranța ta. Sună la <a href="tel:112">112</a> sau la <a href="tel:0800500333">0800 500 333</a>, linia gratuită pentru victimele violenței domestice.</li>
-            <li><b>Nu e o rețetă gata făcută.</b> Pun întrebări care deschid, nu dau sfaturi care închid.</li>
+            <li><b>Nu e pentru cine vrea rețete gata făcute.</b> Pun întrebări care deschid, nu dau sfaturi care închid.</li>
           </ul>
           <div class="sub2" id="intrebari">
             <h3 class="h3">Ce mă întreabă mamele.</h3>
             <div class="faq">
-              <details><summary>E nevoie să vină și partenerul meu?</summary><p>Nu. E de ajuns să se schimbe un om ca să se miște tot sistemul.</p></details>
+              <details><summary>E nevoie să vină și partenerul meu?</summary><p>Nu. Când tu începi să reacționezi altfel, uneori se mișcă și ceilalți din casă.</p></details>
               <details><summary>Am mai încercat cărți și terapie. De ce ar merge acum?</summary><p>Pentru că lucrăm pe ce faci zi de zi, cu pași mici, nu pe teorie. Conștientizarea e doar primul pas.</p></details>
               <details><summary>Problemele dispar după ce lucrăm împreună?</summary><p>Sincer, nu promit asta. Când crești, rezolvi unele probleme și apar altele. Important e să ai un sistem pentru orice apare.</p></details>
             </div>
@@ -599,17 +615,28 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
     <div class="w">
       <h2 class="psh" id="ps-t"><span>P.S.</span> Poți începe și singură, de acasă.</h2>
       <div class="shelf">
+          <article class="item" id="test-gratuit" aria-labelledby="test-t">
+            <div class="tcov" aria-hidden="true"><svg focusable="false"><use href="#amp"/></svg><span>8 întrebări</span></div>
+            <div class="itx">
+              <h3 id="test-t">Testul gratuit.</h3>
+              <p class="meta">Nu ești gata de discuție? Începe cu el.</p>
+              <p class="desc">8 întrebări despre tiparul certurilor de acasă. Primești pe loc un raport personalizat, cu un pas mic pe care îl poți face chiar de mâine.</p>
+            </div>
+            <div class="acts">
+              <a class="btn sm" href="https://stadiirel-czkzytuq.manus.space/" target="_blank" rel="noopener">Fă testul gratuit<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
+            </div>
+          </article>
           <article class="item" id="cartea" aria-labelledby="book-t">
             <img src="assets/v5a-coperta-fata-600.jpg" srcset="assets/v5a-coperta-fata-600.jpg 600w, assets/v5a-coperta-fata-800.jpg 800w" sizes="(min-width:1200px) 140px, 84px" alt="Coperta cărții „Familia Ideală. Ghid de preparare în propriul laborator”, de Marilena Avram, Editura Createrra" width="600" height="882" loading="lazy">
             <div class="itx">
               <h3 id="book-t">Familia Ideală.</h3>
               <p class="meta">Cartea mea. Editura Createrra, 2025.</p>
               <p class="desc">Pentru tine, dacă ai obosit să repeți tipare și să cauți vinovați.</p>
-              <a class="lnk" href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20comand%20cartea%20tip%C4%83rit%C4%83%20%E2%80%9EFamilia%20Ideal%C4%83%E2%80%9D." target="_blank" rel="noopener">Comandă cartea tipărită<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
-              <a class="lnk" href="https://revolut.me/marilenavram?currency=RON&amp;amount=3500&amp;note=Ebook%20carte" target="_blank" rel="noopener">Cumpără eBook-ul, 35 de lei<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
             </div>
             <div class="acts">
               <p class="note">Cartea tipărită o comanzi pe WhatsApp. Pentru eBook, plătești prin Revolut, apoi <a href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20Am%20pl%C4%83tit%20eBook-ul%20%E2%80%9EFamilia%20Ideal%C4%83%E2%80%9D%20prin%20Revolut." target="_blank" rel="noopener">îmi scrii pe WhatsApp</a> și îți trimit fișierul ePub.</p>
+              <a class="btn sm" href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20comand%20cartea%20tip%C4%83rit%C4%83%20%E2%80%9EFamilia%20Ideal%C4%83%E2%80%9D." target="_blank" rel="noopener">Comandă cartea tipărită<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
+              <a class="btn sm" href="https://revolut.me/marilenavram?currency=RON&amp;amount=3500&amp;note=Ebook%20carte" target="_blank" rel="noopener">Cumpără eBook-ul, 35 de lei<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
             </div>
           </article>
           <article class="item" id="oracolul" aria-labelledby="or-t">
@@ -618,7 +645,9 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
               <h3 id="or-t">Oracolul Familiei.</h3>
               <p class="meta">Povestea ta merită să fie cunoscută.</p>
               <p class="desc">L-am creat pentru părinți și bunici. Își scriu povestea, ca o hartă a familiei pentru nepoți.</p>
-              <a class="lnk" href="oracol/index.html">Vezi Oracolul Familiei<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
+            </div>
+            <div class="acts">
+              <a class="btn sm" href="oracol/index.html">Vezi Oracolul Familiei<svg class="ar" aria-hidden="true" focusable="false"><use href="#ar"/></svg></a>
             </div>
           </article>
       </div>
@@ -676,7 +705,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
 
 <script>
 (function(){
-  /* Calendly: set CALENDLY in build.py and rebuild, it is injected into all five pages.
+  /* Calendly: set CALENDLY in build12.py and rebuild, it is injected into all five pages.
      If you edit the built files instead, change it in index.html, oracol/, termeni/, confidentialitate/ and cookie-uri/.
      While it is empty, every booking button opens WhatsApp and the page speaks of WhatsApp.
      Calendly itself shows the confirmation, the "add to calendar" step and sends the .ics by e-mail. */

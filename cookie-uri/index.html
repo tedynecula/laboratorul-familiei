@@ -190,9 +190,14 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
 .desc{margin-top:8px;font-size:15.5px;line-height:1.5}
 .itx .lnk{display:flex;width:max-content;max-width:100%}
 .itx .desc+.lnk{margin-top:4px}
-.acts{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;margin-top:10px}
-.note{margin-top:4px;max-width:34em;font-size:14.5px;line-height:1.5}
+.acts{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
+.btn.sm{max-width:340px;min-height:50px;padding:0 16px 0 18px;background:transparent;color:var(--prd);box-shadow:inset 0 0 0 2px var(--pr);font-size:16px}
+.btn.sm:hover{background:var(--pr);color:var(--wh)}
+.note{max-width:34em;font-size:14.5px;line-height:1.5}
 .note a{color:var(--prd);font-weight:700}
+.tcov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:84px;aspect-ratio:3/4;background:var(--pr);color:var(--cr);box-shadow:0 10px 22px rgba(94,66,80,.22)}
+.tcov svg{width:64%;height:auto;aspect-ratio:1;--amp-sw:9}
+.tcov span{font-size:11px;line-height:1.1;font-weight:800;white-space:nowrap}
 .ps{padding:40px 0 44px;background:var(--cr)}
 .psh{margin-bottom:22px;font-size:clamp(24px,6.4vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .psh span{color:var(--pr)}
@@ -251,7 +256,8 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .alts{max-width:calc(100% - 220px)}
   .voices{grid-template-columns:1fr 1fr;gap:40px}
   .item{grid-template-columns:110px minmax(0,1fr)}
-  .item img{width:110px}
+  .item img,.tcov{width:110px}
+  .tcov span{font-size:13px}
   .acts{grid-column:2}
 }
 
@@ -281,8 +287,6 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .hph .fp{width:760px;height:760px;right:-200px;top:-140px}
   .hph img{top:auto;bottom:0;right:50%;width:min(150%,700px);transform:translateX(50%)}
   .who{grid-area:auto;grid-column:1;align-self:auto;width:auto;padding:76px 0 0;font-size:15px;color:var(--tx)}
-  .who b{display:inline;margin:0}
-  .who b::after{content:", "}
   h1{margin-top:22px;font-size:clamp(62px,6vw,92px)}
   .sub{margin-top:24px;font-size:21px}
   .hact{display:flex;align-items:center;gap:22px;margin-top:34px}
@@ -309,7 +313,11 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .creds li{font-size:17px}
   .vpull{font-size:clamp(30px,2.6vw,38px)}
   .ps{padding:72px 0 80px}
-  .ps .shelf{grid-template-columns:1fr 1fr;gap:64px}
+  .ps .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .ps .btn.sm{font-size:15px;padding:0 14px 0 16px}
+  .ps .item{grid-template-columns:minmax(0,1fr);row-gap:22px;align-content:start}
+  .ps .item>img,.ps .tcov{justify-self:start;width:auto;height:190px}
+  .ps .acts{grid-column:1;margin-top:0}
   .psh{margin-bottom:40px}
   .ticket{margin-bottom:26px}
   .tnum{font-size:96px}
@@ -353,7 +361,13 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
 
 @media (min-width:1200px){
   .item{grid-template-columns:140px minmax(0,1fr);column-gap:28px}
+  .ps .shelf{gap:56px}
+  .ps .btn.sm{font-size:16px;padding:0 16px 0 18px}
   .item img{width:140px}
+}
+
+@media (max-width:359px){
+  .pnow{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -424,7 +438,7 @@ main{flex:1 0 auto}
     <div class="w">
       <a class="backl" href="../index.html">Înapoi la pagina principală</a>
       <h1 id="l-t">Cookie-uri.</h1>
-      <p class="sub">Textul complet urmează în curând. Până atunci, pentru orice întrebare, îmi scrii pe <a href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20A%C8%99%20vrea%20s%C4%83%20program%C4%83m%20discu%C8%9Bia%20gratuit%C4%83%20de%2030%20de%20minute." target="_blank" rel="noopener">WhatsApp</a> sau mă suni la <a href="tel:+40745727583">+40 745 727 583</a>.</p>
+      <p class="sub">Textul complet urmează în curând. Până atunci, pentru orice întrebare, îmi scrii pe <a href="https://wa.me/40745727583?text=Bun%C4%83%2C%20Marilena%21%20Am%20o%20%C3%AEntrebare%20despre%20site." target="_blank" rel="noopener">WhatsApp</a> sau mă suni la <a href="tel:+40745727583">+40 745 727 583</a>.</p>
     </div>
   </section>
 </main>
@@ -468,7 +482,7 @@ main{flex:1 0 auto}
 </footer>
 <script>
 (function(){
-  /* Calendly: set CALENDLY in build.py and rebuild, it is injected into all five pages.
+  /* Calendly: set CALENDLY in build12.py and rebuild, it is injected into all five pages.
      If you edit the built files instead, change it in index.html, oracol/, termeni/, confidentialitate/ and cookie-uri/.
      While it is empty, every booking button opens WhatsApp and the page speaks of WhatsApp.
      Calendly itself shows the confirmation, the "add to calendar" step and sends the .ics by e-mail. */
