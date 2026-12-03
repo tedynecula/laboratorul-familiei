@@ -76,14 +76,13 @@ a:hover>.ar{transform:translateX(4px)}
 
 /* hero */
 .hero{padding-top:var(--hh);padding-bottom:12px}
-.hero{padding-top:calc(var(--hh) + 16px)}
-.hg{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:16px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr)}
 .hg>*{grid-column:1/-1}
-.hph{grid-area:1/1/2/2;position:relative;width:118px;height:132px;overflow:hidden;background:var(--pr)}
-.hph .fp{width:260px;height:260px;left:-70px;top:-60px;opacity:.16}
-.hph img{position:absolute;top:-8px;left:-52px;width:226px;max-width:none}
-.who{grid-area:1/2/2/3;align-self:center;font-size:14px;line-height:1.35}
-.who b{display:block;margin-bottom:2px;font-size:17px}
+.hph{grid-area:1/1;position:relative;height:min(70vw,330px);margin:0 calc(var(--g) * -1);overflow:hidden;background:var(--pr)}
+.hph .fp{width:380px;height:380px;right:-80px;top:-90px;opacity:.16}
+.hph img{position:absolute;bottom:0;right:-1vw;height:100%;width:auto;max-width:none}
+.who{grid-area:1/1;align-self:end;justify-self:start;position:relative;width:42%;padding-bottom:16px;font-size:14px;line-height:1.35;color:var(--wh)}
+.who b{display:block;margin-bottom:2px;font-size:clamp(15px,4.3vw,16px)}
 h1{margin-top:16px;font-size:clamp(46px,12.6vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:800}
 h1>span{display:block}
 h1>span+span{color:var(--pr)}
@@ -249,8 +248,9 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
   .mlab{display:inline}
   .hph{grid-area:1/1;width:auto;height:330px;margin:0 calc(var(--g) * -1)}
   .hph .fp{width:520px;height:520px;left:auto;right:-60px;top:-120px}
-  .hph img{top:14px;left:auto;right:6%;width:340px}
+  .hph img{top:14px;bottom:auto;right:6%;height:auto;width:340px}
   .who{grid-area:1/1;align-self:end;justify-self:start;position:relative;width:230px;padding-bottom:28px;font-size:15px;color:var(--wh)}
+  .who b{font-size:17px}
   .aph img{aspect-ratio:4/3}
   .eph{width:210px;right:0}
   .alts{max-width:calc(100% - 220px)}
@@ -422,7 +422,7 @@ h2{font-size:clamp(31px,8.2vw,60px);line-height:1.04;letter-spacing:-.035em;font
       <div class="hph">
         <svg class="fp" aria-hidden="true" focusable="false"><use href="#amp"/></svg>
         <picture>
-          <source type="image/webp" srcset="assets/v6b-acasa2-decupat-760.webp 760w, assets/v6b-acasa2-decupat-1200.webp 1200w" sizes="(min-width:900px) 46vw, (min-width:600px) 360px, 230px">
+          <source type="image/webp" srcset="assets/v6b-acasa2-decupat-760.webp 760w, assets/v6b-acasa2-decupat-1200.webp 1200w" sizes="(min-width:900px) 46vw, (min-width:600px) 360px, 67vw">
           <img src="assets/v6b-acasa2-decupat.png" alt="Marilena Avram, cu bărbia sprijinită în palmă, zâmbind" width="1200" height="1261" fetchpriority="high">
         </picture>
       </div>
